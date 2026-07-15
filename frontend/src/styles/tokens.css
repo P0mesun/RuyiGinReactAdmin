@@ -1,0 +1,87 @@
+/* ============================================
+   Design Tokens — 如意国风科技蓝
+   换皮只需改这个文件
+   ============================================ */
+
+:root {
+  /* ── 底色 ── */
+  --color-bg-deep: #060b1a;
+  --color-bg-primary: #0a1029;
+  --color-bg-secondary: #0e1633;
+  --color-bg-elevated: rgba(14, 22, 51, 0.55);
+
+  /* ── 品牌色 ── */
+  --color-brand: #0ea5e9;
+  --color-brand-light: #38bdf8;
+  --color-brand-glow: rgba(14, 165, 233, 0.25);
+
+  /* ── 强调色 ── */
+  --color-accent-cyan: #00d4ff;
+  --color-accent-cyan-glow: rgba(0, 212, 255, 0.3);
+  --color-accent-purple: #8b5cf6;
+  --color-accent-purple-glow: rgba(139, 92, 246, 0.25);
+  --color-accent-gold: #c9a96e;
+  --color-accent-gold-light: #e2c98a;
+  --color-accent-gold-glow: rgba(201, 169, 110, 0.18);
+
+  /* ── 语义色 ── */
+  --color-success: #34d399;
+  --color-success-bg: rgba(52, 211, 153, 0.1);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.1);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.1);
+  --color-info: var(--color-accent-cyan);
+  --color-info-bg: rgba(0, 212, 255, 0.1);
+
+  /* ── 文字 ── */
+  --color-text-primary: #e8eef6;
+  --color-text-secondary: #8899b4;
+  --color-text-muted: #556680;
+
+  /* ── 玻璃 ── */
+  --glass-bg: rgba(14, 22, 51, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-hover: rgba(14, 165, 233, 0.25);
+  --glass-blur: 16px;
+
+  /* ── 间距 ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  /* ── 圆角 ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ── 阴影 ── */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow-cyan: 0 0 20px rgba(0, 212, 255, 0.08);
+  --shadow-glow-purple: 0 0 20px rgba(139, 92, 246, 0.08);
+  --shadow-elevated: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+  /* ── 字体 ── */
+  --font-sans: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 30px;
+
+  /* ── 过渡 ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── 布局 ── */
+  --header-h: 56px;
+  --sidebar-w: 240px;
+}
