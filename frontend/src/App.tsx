@@ -5,7 +5,7 @@ import './index.css'
 // ============================================
 
 const mockStats = [
-  { id: 1, title: '用户总数', value: '12,846', change: '+12.5%', up: true, icon: '👥', iconClass: 'blue' },
+  { id: 1, title: '用户总数', value: '12,846', change: '+12.5%', up: true, icon: '👥', iconClass: 'cyan' },
   { id: 2, title: '今日订单', value: '1,284', change: '+8.2%', up: true, icon: '📦', iconClass: 'gold' },
   { id: 3, title: '本月营收', value: '¥86.4K', change: '+23.1%', up: true, icon: '💰', iconClass: 'green' },
   { id: 4, title: '转化率', value: '3.24%', change: '-0.8%', up: false, icon: '📈', iconClass: 'purple' },
@@ -30,10 +30,10 @@ const recentOrders = [
 ]
 
 const quickActions = [
-  { label: '新建订单', icon: '➕', iconBg: 'rgba(59,130,246,0.12)' },
-  { label: '添加用户', icon: '👤', iconBg: 'rgba(201,169,110,0.12)' },
-  { label: '数据报表', icon: '📊', iconBg: 'rgba(52,211,153,0.12)' },
-  { label: '系统设置', icon: '⚙️', iconBg: 'rgba(167,139,250,0.12)' },
+  { label: '新建订单', icon: '➕', iconBg: 'rgba(0,212,255,0.1)' },
+  { label: '添加用户', icon: '👤', iconBg: 'rgba(201,169,110,0.1)' },
+  { label: '数据报表', icon: '📊', iconBg: 'rgba(52,211,153,0.1)' },
+  { label: '系统设置', icon: '⚙️', iconBg: 'rgba(139,92,246,0.1)' },
 ]
 
 const navItems = [
@@ -98,21 +98,17 @@ function Header() {
       <div className="header-left">
         <div className="header-breadcrumb">
           <span>🏠</span>
-          <span>/</span>
+          <span style={{ color: 'var(--text-muted)' }}>/</span>
           <span className="current">工作台</span>
         </div>
       </div>
       <div className="header-right">
-        <button className="header-btn" title="搜索">
-          🔍
-        </button>
+        <button className="header-btn" title="搜索">🔍</button>
         <button className="header-btn" title="通知">
           🔔
           <span className="dot"></span>
         </button>
-        <div className="header-avatar" title="管理员">
-          管
-        </div>
+        <div className="header-avatar" title="管理员">管</div>
       </div>
     </header>
   )
@@ -121,16 +117,17 @@ function Header() {
 function Dashboard() {
   const today = new Date()
   const dateStr = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日 星期${'日一二三四五六'[today.getDay()]}`
+  const timeStr = `${String(today.getHours()).padStart(2, '0')}:${String(today.getMinutes()).padStart(2, '0')}`
 
   return (
     <div className="content">
       <div className="dashboard">
-        {/* 欢迎横幅 */}
-        <div className="welcome-banner guofeng-corner">
+        {/* 欢迎横幅 — 玻璃 + 霓虹线 */}
+        <div className="welcome-banner">
           <div className="welcome-info">
             <h1>👋 欢迎回来，管理员</h1>
-            <p>如意云平台 · 数据概览 | 一切尽在掌握</p>
-            <div className="date">📅 {dateStr}</div>
+            <p>如意云平台 · 智能数据驾驶舱</p>
+            <div className="date">{dateStr} {timeStr}</div>
           </div>
           <div className="welcome-stats">
             <div className="welcome-stat">
@@ -148,38 +145,39 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* 统计卡片 */}
+        {/* 统计卡片 — 3D hover */}
         <div className="stats-grid">
           {mockStats.map((stat) => (
             <div className="stat-card" key={stat.id}>
-              <div className="stat-info">
-                <h3>{stat.title}</h3>
-                <div className="value">{stat.value}</div>
-                <div className={`change ${stat.up ? 'up' : 'down'}`}>
-                  {stat.up ? '↑' : '↓'} {stat.change} 较上周
+              <div className="stat-card-inner">
+                <div className="stat-info">
+                  <h3>{stat.title}</h3>
+                  <div className="value">{stat.value}</div>
+                  <div className={`change ${stat.up ? 'up' : 'down'}`}>
+                    {stat.up ? '↑' : '↓'} {stat.change}
+                    <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>较上周</span>
+                  </div>
                 </div>
+                <div className={`stat-icon-wrap ${stat.iconClass}`}>{stat.icon}</div>
               </div>
-              <div className={`stat-icon ${stat.iconClass}`}>{stat.icon}</div>
             </div>
           ))}
         </div>
 
         {/* 图表 + 快捷操作 */}
         <div className="dashboard-grid">
-          {/* 趋势图 */}
-          <div className="card">
-            <div className="card-header">
+          <div className="glass-card">
+            <div className="glass-card-header">
               <h3>📈 本周访问趋势</h3>
               <button className="card-action">查看详情 →</button>
             </div>
-            <div className="card-body">
+            <div className="glass-card-body">
               <div className="chart-placeholder">
                 {chartData.map((item, i) => (
                   <div className="chart-bar-wrapper" key={i}>
                     <div
                       className={`chart-bar${item.gold ? ' gold' : ''}`}
                       style={{ height: `${item.value}%` }}
-                      title={`${item.label}: ${item.value}K 访问`}
                     />
                     <span className="chart-label">{item.label}</span>
                   </div>
@@ -188,12 +186,11 @@ function Dashboard() {
             </div>
           </div>
 
-          {/* 快捷操作 */}
-          <div className="card">
-            <div className="card-header">
+          <div className="glass-card">
+            <div className="glass-card-header">
               <h3>⚡ 快捷操作</h3>
             </div>
-            <div className="card-body">
+            <div className="glass-card-body">
               <div className="quick-actions">
                 {quickActions.map((action, i) => (
                   <div className="quick-action" key={i}>
@@ -209,12 +206,12 @@ function Dashboard() {
         </div>
 
         {/* 最近订单 */}
-        <div className="card">
-          <div className="card-header">
+        <div className="glass-card">
+          <div className="glass-card-header">
             <h3>📋 最近订单</h3>
             <button className="card-action">查看全部 →</button>
           </div>
-          <div className="card-body" style={{ padding: 0 }}>
+          <div style={{ padding: 0 }}>
             <div className="table-wrapper">
               <table>
                 <thead>
@@ -229,12 +226,14 @@ function Dashboard() {
                 <tbody>
                   {recentOrders.map((order, i) => (
                     <tr key={i}>
-                      <td style={{ color: 'var(--blue-accent-light)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+                      <td style={{ color: 'var(--cyan)', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 500 }}>
                         {order.id}
                       </td>
                       <td>{order.customer}</td>
                       <td>{order.product}</td>
-                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 500 }}>{order.amount}</td>
+                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                        {order.amount}
+                      </td>
                       <td>
                         <span className={`badge ${order.statusClass}`}>{order.status}</span>
                       </td>
